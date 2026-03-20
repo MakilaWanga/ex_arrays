@@ -1,0 +1,83 @@
+#include <iostream>
+using namespace std;
+
+// Insert element at specific position
+int insertElement(int arr[], int& size, int element, int position) {
+    if (size >= 100) {
+        cout << "Array is full!" << endl;
+        return -1;
+    }
+    
+    if (position < 0 || position > size) {
+        cout << "Invalid position!" << endl;
+        return -1;
+    }
+    
+    // Shift elements right
+    for (int i = size; i > position; i--) {
+        arr[i] = arr[i - 1];
+    }
+    
+    arr[position] = element;
+    size++;
+    return 0;
+}
+
+// Delete element at specific position
+int deleteElement(int arr[], int& size, int position) {
+    if (size <= 0) {
+        cout << "Array is empty!" << endl;
+        return -1;
+    }
+    
+    if (position < 0 || position >= size) {
+        cout << "Invalid position!" << endl;
+        return -1;
+    }
+    
+    // Shift elements left
+    for (int i = position; i < size - 1; i++) {
+        arr[i] = arr[i + 1];
+    }
+    
+    size--;
+    return 0;
+}
+
+// Display array
+void displayArray(int arr[], int size) {
+    for (int i = 0; i < size; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    int arr[100] = {10, 20, 30, 40, 50};
+    int size = 5;
+    
+    cout << "Original array: ";
+    displayArray(arr, size);
+    
+    // Insert at position 2
+    insertElement(arr, size, 25, 2);
+    cout << "After inserting 25 at index 2: ";
+    displayArray(arr, size);
+    
+    // Delete at position 3
+    deleteElement(arr, size, 3);
+    cout << "After deleting element at index 3: ";
+    displayArray(arr, size);
+    
+    // Insert at beginning
+    insertElement(arr, size, 5, 0);
+    cout << "After inserting 5 at beginning: ";
+    displayArray(arr, size);
+    
+    // Insert at end
+    insertElement(arr, size, 60, size);
+    cout << "After inserting 60 at end: ";
+    displayArray(arr, size);
+    
+    return 0;
+}
